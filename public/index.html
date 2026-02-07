@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Maker</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Quiz Maker</h1>
+      <p class="subtitle">
+        Paste raw questions, let AI structure them, then create a Google Form.
+      </p>
+
+      <section class="card">
+        <label for="titleInput">Form title (optional)</label>
+        <input id="titleInput" type="text" placeholder="Midterm Review Quiz" />
+
+        <label for="descriptionInput">Form description (optional)</label>
+        <textarea
+          id="descriptionInput"
+          rows="3"
+          placeholder="Description shown at the top of the form."
+        ></textarea>
+
+        <label for="questionsInput">Questions to parse</label>
+        <textarea
+          id="questionsInput"
+          rows="14"
+          placeholder="Paste your questions here..."
+        ></textarea>
+
+        <div class="buttonRow">
+          <button id="parseBtn" type="button">1) Parse with AI</button>
+          <button id="signInBtn" type="button">2) Sign In (Google)</button>
+          <button id="createBtn" type="button">3) Create Google Form</button>
+          <button id="signOutBtn" type="button" class="secondary">Sign out</button>
+        </div>
+
+        <p id="authStatus" class="inlineStatus">Auth: not signed in</p>
+      </section>
+
+      <section class="card">
+        <h2>Parsed Questions</h2>
+        <div id="parsedSummary" class="muted">No parsed questions yet.</div>
+        <pre id="preview"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Status</h2>
+        <div id="status"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

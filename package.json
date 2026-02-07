@@ -1,0 +1,16 @@
+{
+  "name": "quiz-maker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "firebase:emulators": "npx firebase emulators:start",
+    "firebase:deploy": "npx firebase deploy"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2"
+  }
+}
